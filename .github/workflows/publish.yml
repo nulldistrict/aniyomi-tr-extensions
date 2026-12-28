@@ -5,57 +5,95 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "manga/**"
       - "scripts/**"
       - ".github/workflows/publish.yml"
   workflow_dispatch:
 
 concurrency:
-  group: publish
+  group: publish-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
   contents: write
 
-env:
-  # yuzono/anime-extensions commit the extensions are built against
-  YUZONO_REF: c87f943fd9286edd8bd5f6d17e3c8e6d52ee4bcb
-
 jobs:
   publish:
+    name: Publish ${{ matrix.kind }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # both jobs push to origin
+      matrix:
+        include:
+          - kind: anime
+            paths: "src/ scripts/release.sh scripts/publish-repo.py scripts/index_pb2.py"
+            build_repo: yuzono/anime-extensions
+            build_ref: c87f943fd9286edd8bd5f6d17e3c8e6d52ee4bcb
+            sparse: |
+              common
+              compiler
+              core
+              extensions-lib
+              gradle
+              lib
+              lib-multisrc
+          - kind: manga
+            paths: "manga/ scripts/release.sh scripts/publish-manga-repo.py scripts/manga_index_pb2.py"
+            build_repo: keiyoushi/extensions-source
+            build_ref: 19bb42f91ac0fff4836cbc3b183a7eb8b944ec5c
+            sparse: |
+              common
+              compiler
+              core
+              extensions-lib
+              gradle
+              lib
+              lib-multisrc
+              lint-rules
+              stub
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Checkout yuzono/anime-extensions build tree
+      - name: Check for changes
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+          PATHS: ${{ matrix.paths }}
+        run: |
+          if [ "${{ github.event_name }}" != push ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+             || ! git diff --quiet "$BEFORE" HEAD -- $PATHS .github/workflows/publish.yml; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout ${{ matrix.build_repo }} build tree
+        if: steps.changes.outputs.build
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: yuzono/anime-extensions
-          ref: ${{ env.YUZONO_REF }}
-          path: anime-extensions
+          repository: ${{ matrix.build_repo }}
+          ref: ${{ matrix.build_ref }}
+          path: build-tree
           persist-credentials: false
-          sparse-checkout: |
-            common
-            compiler
-            core
-            extensions-lib
-            gradle
-            lib
-            lib-multisrc
+          sparse-checkout: ${{ matrix.sparse }}
 
       - name: Set up Java
+        if: steps.changes.outputs.build
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 25
           distribution: temurin
 
       - name: Set up Gradle
+        if: steps.changes.outputs.build
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Prepare signing key
+        if: steps.changes.outputs.build
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
           ALIAS: ${{ secrets.ALIAS }}
@@ -69,14 +107,15 @@ jobs:
           chmod 600 "$dir"/*
 
       - name: Build and publish
+        if: steps.changes.outputs.build
         env:
-          BUILD_DIR: ${{ github.workspace }}/anime-extensions
+          BUILD_DIR: ${{ github.workspace }}/build-tree
           SIGNING_DIR: ${{ runner.temp }}/signing
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          scripts/release.sh
+          scripts/release.sh ${{ matrix.kind }}
 
       - name: Clean up signing key
         if: always()
-        run: rm -rf "$RUNNER_TEMP/signing" anime-extensions/signingkey.jks
+        run: rm -rf "$RUNNER_TEMP/signing" build-tree/signingkey.jks

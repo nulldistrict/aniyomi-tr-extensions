@@ -1,0 +1,52 @@
+{
+  "name": "Manga TR",
+  "badgeLabel": "TR",
+  "signingKey": "949366495bce234f1f44ad436360b388fff642426b781c681ccc7fe9dcc07a5b",
+  "contact": {
+    "website": "https://github.com/nulldistrict/aniyomi-tr-extensions"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "MangaciX",
+        "packageName": "eu.kanade.tachiyomi.extension.tr.mangacix",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo-manga/apk/tachiyomi-tr.mangacix-v1.6.4.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo-manga/icon/eu.kanade.tachiyomi.extension.tr.mangacix.png"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106004",
+        "versionName": "1.6.4",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "3129679266035695979",
+            "name": "MangaciX",
+            "language": "tr",
+            "homeUrl": "https://mangacix.net"
+          }
+        ]
+      },
+      {
+        "name": "Tortuga Ceviri",
+        "packageName": "eu.kanade.tachiyomi.extension.tr.tortugaceviri",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo-manga/apk/tachiyomi-tr.tortugaceviri-v1.6.71.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo-manga/icon/eu.kanade.tachiyomi.extension.tr.tortugaceviri.png"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106071",
+        "versionName": "1.6.71",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "1479830960881750685",
+            "name": "Tortuga Ceviri",
+            "language": "tr",
+            "homeUrl": "https://tortugaceviri.com"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -12,6 +12,18 @@
 | **Seicode** | `https://seicode.net` | `src/tr/seicode` | `16.1` |
 | **Anizm** | `https://anizm.net` | `src/tr/anizm` | `16.55` |
 
+## Kurulum
+
+Animiru / Anikku / Aniyomi'de **Ayarlar → Gözat → Eklenti depoları → Ekle** ve şu adresi gir:
+
+```
+https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/index.min.json
+```
+
+Ardından **Gözat → Eklentiler** sekmesinden istediğin eklentiyi yükle. Güncellemeler uygulama içinden gelir.
+
+İmza parmak izi (SHA-256): `949366495bce234f1f44ad436360b388fff642426b781c681ccc7fe9dcc07a5b`
+
 ## Öne Çıkanlar
 
 - **OpenAnime**: Resmi `api.openani.me` API'si, yerel `Gateway-Token` (`HMAC-SHA256`), sezon/film desteği, fansub bazlı hoster listesi, opening/ending skip-time ve kalite/başlık/fansub tercihleri.
@@ -36,3 +48,7 @@ cd /yol/anime-extensions
 
 Çıktı APK dosyaları:
 `src/tr/<eklenti>/build/outputs/apk/debug/aniyomi-tr.<eklenti>-v16.<surum>-debug.apk`
+
+## Yayınlama
+
+`scripts/release.sh` eklentileri release anahtarıyla derler, `repo` dalındaki `index.min.json`, `index.pb`, `repo.json`, `apk/` ve `icon/` dosyalarını yeniden üretir ve push eder. Anahtar ve parolalar depoda değil, `~/.config/aniyomi-signing/` altında durur (`signingkey.jks` + `env`).

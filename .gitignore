@@ -1,0 +1,6 @@
+anime-extensions/
+**/build/
+*.apk
+.gradle/
+.idea/
+local.properties

@@ -1,0 +1,112 @@
+{
+  "name": "Aniyomi TR",
+  "badgeLabel": "TR",
+  "signingKey": "949366495bce234f1f44ad436360b388fff642426b781c681ccc7fe9dcc07a5b",
+  "contact": {
+    "website": "https://github.com/nulldistrict/aniyomi-tr-extensions"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "AnimeciX",
+        "packageName": "eu.kanade.tachiyomi.animeextension.tr.animecix",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/apk/aniyomi-tr.animecix-v16.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.tr.animecix.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "1",
+        "versionName": "16.1",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "5338995377886816947",
+            "name": "AnimeciX",
+            "language": "tr",
+            "homeUrl": "https://animecix.tv"
+          }
+        ]
+      },
+      {
+        "name": "Anizm",
+        "packageName": "eu.kanade.tachiyomi.animeextension.tr.anizm",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/apk/aniyomi-tr.anizm-v16.55.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.tr.anizm.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "55",
+        "versionName": "16.55",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "3103642053214293691",
+            "name": "Anizm",
+            "language": "tr",
+            "homeUrl": "https://anizm.net"
+          }
+        ]
+      },
+      {
+        "name": "Anizume",
+        "packageName": "eu.kanade.tachiyomi.animeextension.tr.anizume",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/apk/aniyomi-tr.anizume-v16.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.tr.anizume.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "1",
+        "versionName": "16.1",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2285091850187370382",
+            "name": "Anizume",
+            "language": "tr",
+            "homeUrl": "https://www.anizume.com"
+          }
+        ]
+      },
+      {
+        "name": "OpenAnime",
+        "packageName": "eu.kanade.tachiyomi.animeextension.tr.openanime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/apk/aniyomi-tr.openanime-v16.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.tr.openanime.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "1",
+        "versionName": "16.1",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2033347180058982435",
+            "name": "OpenAnime",
+            "language": "tr",
+            "homeUrl": "https://openani.me"
+          }
+        ]
+      },
+      {
+        "name": "Seicode",
+        "packageName": "eu.kanade.tachiyomi.animeextension.tr.seicode",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/apk/aniyomi-tr.seicode-v16.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/nulldistrict/aniyomi-tr-extensions/repo/icon/eu.kanade.tachiyomi.animeextension.tr.seicode.png"
+        },
+        "extensionLib": "16",
+        "versionCode": "1",
+        "versionName": "16.1",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2944701097968417438",
+            "name": "Seicode",
+            "language": "tr",
+            "homeUrl": "https://seicode.net"
+          }
+        ]
+      }
+    ]
+  }
+}

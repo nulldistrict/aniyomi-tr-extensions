@@ -1,0 +1,9 @@
+{
+  "index_v2": "https://github.com/nulldistrict/aniyomi-tr-extensions/raw/repo/index.pb",
+  "meta": {
+    "name": "Aniyomi TR",
+    "shortName": "TR",
+    "website": "https://github.com/nulldistrict/aniyomi-tr-extensions",
+    "signingKeyFingerprint": "949366495bce234f1f44ad436360b388fff642426b781c681ccc7fe9dcc07a5b"
+  }
+}

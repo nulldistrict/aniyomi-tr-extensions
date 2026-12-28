@@ -20,6 +20,7 @@ export ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}
 # 1. Sync sources into the build tree and build
 tasks=()
 for e in "${EXTS[@]}"; do
+  mkdir -p "$BUILD_DIR/src/tr/$e"
   rsync -a --delete --exclude=build "$ROOT/src/tr/$e/" "$BUILD_DIR/src/tr/$e/"
   tasks+=(":src:tr:$e:assembleRelease")
 done

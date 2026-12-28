@@ -4,3 +4,11 @@ anime-extensions/
 .gradle/
 .idea/
 local.properties
+
+# AI agent files
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.gemini/
+.agents/

@@ -51,4 +51,6 @@ cd /yol/anime-extensions
 
 ## Yayınlama
 
-`scripts/release.sh` eklentileri release anahtarıyla derler, `repo` dalındaki `index.min.json`, `index.pb`, `repo.json`, `apk/` ve `icon/` dosyalarını yeniden üretir ve push eder. Anahtar ve parolalar depoda değil, `~/.config/aniyomi-signing/` altında durur (`signingkey.jks` + `env`).
+`main` dalına `src/` veya `scripts/` altında bir değişiklik push edildiğinde GitHub Actions (`.github/workflows/publish.yml`) eklentileri derleyip `repo` dalını otomatik günceller. İmza anahtarı repo secret'larında (`SIGNING_KEY`, `ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`) durur.
+
+Yerelde aynı işi `scripts/release.sh` yapar: eklentileri release anahtarıyla derler, `repo` dalındaki `index.min.json`, `index.pb`, `repo.json`, `apk/` ve `icon/` dosyalarını yeniden üretir ve push eder. Anahtar ve parolalar depoda değil, `~/.config/aniyomi-signing/` altında durur (`signingkey.jks` + `env`).
